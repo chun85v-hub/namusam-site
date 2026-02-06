@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>엔엠에스(NMS) - 통합 안내 시스템 솔루션</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;600;800&display=swap');
+        body { font-family: 'Pretendard', sans-serif; word-break: keep-all; background-color: #ffffff; color: #0f172a; }
+        .hero-section { background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); }
+        .pkg-card { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 1px solid #e2e8f0; cursor: pointer; }
+        .pkg-card:hover { transform: translateY(-12px); border-color: #3b82f6; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1); }
+        .pkg-card.active { border: 3px solid #3b82f6; background-color: #eff6ff; }
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: #3b82f6; transition: width 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin: auto; height: 300px; max-height: 400px; }
+    </style>
+    <!-- Chosen Palette: Professional Slate & Electric Blue -->
+    <!-- Application Structure Plan: 
+         - Architecture: Interactive SPA for NMS Official Business.
+         - Sections: Hero (Value), Process (Visual), Services (Interactive Pricing), Tech (Drone Specs), Footer (Trust).
+         - Logic: Navigation via scroll, Interactive package detail updates.
+    -->
+    <!-- Visualization & Content Choices:
+         - Data: 5 Service Packages from Proposal.
+         - Visual: Direct Manufacture "One-Take" Image.
+         - Charts: Market demand/Satisfaction bar chart via Chart.js.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full bg-white/80 backdrop-blur-lg border-b border-slate-100 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <img src="https://postfiles.pstatic.net/MjAyNjAyMDZfNTYg/MDAxNzcwMzM3NzAyMjc0.GfVbzp3OetdCrhM3y68qS3NVCvZZxHnAixEIJ4y3YAwg.M5_vDMp-7bsLZcAJsuI7bwBn2DD-lKUVy0ygxMu1TLcg.PNG/logo_7.png?type=w966" 
+                     alt="NMS Logo" class="h-10 md:h-12 w-auto" referrerpolicy="no-referrer">
+            </div>
+            <nav class="hidden md:flex gap-10 font-bold text-slate-600 text-sm">
+                <a href="#process" class="nav-link">제작공정</a>
+                <a href="#packages" class="nav-link">서비스패키지</a>
+                <a href="#tech" class="nav-link">드론기술</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a href="https://www.youtube.com/@엔엠에스_나무샘" target="_blank" class="text-red-600 font-black flex items-center gap-1 text-sm">
+                    <span class="hidden sm:inline">나무샘TV</span>
+                    <span class="text-xl">▶</span>
+                </a>
+                <a href="https://talk.naver.com/profile/wam1ees/form/2" target="_blank" class="bg-blue-600 text-white px-6 py-2.5 rounded-full font-bold text-sm hover:bg-blue-700 shadow-md transform hover:scale-105 transition">
+                    문의하기
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section pt-40 pb-24 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col items-center text-center">
+            <div class="bg-blue-600 text-white px-4 py-1 rounded-full text-[10px] font-black tracking-widest mb-8 shadow-lg shadow-blue-200 uppercase">One-Stop Solution Provider</div>
+            <h1 class="text-4xl md:text-7xl font-extrabold text-slate-900 leading-[1.1] mb-8 tracking-tighter">
+                정보를 가치 있게,<br><span class="text-blue-600">안내도를 예술로.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-500 max-w-3xl font-light leading-relaxed mb-12">
+                20년 경력의 디자인 마스터와 DJI 미니3 항공 실사 팀이 결합하여,<br class="hidden md:block">
+                기획부터 자체 제조까지 빈틈없는 통합 안내 시스템을 구축합니다.
+            </p>
+            <div class="w-full max-w-5xl rounded-3xl overflow-hidden shadow-2xl border-8 border-white bg-slate-200">
+                <img src="https://postfiles.pstatic.net/MjAyNjAyMDZfMTcz/MDAxNzcwMzQ5NjExMDI2.-ZoanMbwRqdok0xlxHs7Ej2OzW4eUUiTBnAXOF6phbYg.CmcpUBrnbimPMBphNdA8g-mBRii52T9zX6h0ysFf6qAg.PNG/%EB%82%98%EB%AC%B4%EC%83%98_%EC%9B%90%ED%85%8C%EC%9D%B4%ED%81%AC.PNG?type=w966" 
+                     alt="NMS One-Take Process" class="w-full h-auto" referrerpolicy="no-referrer">
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Process -->
+    <section id="process" class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-20 items-center">
+                <div class="space-y-10">
+                    <div>
+                        <h2 class="text-3xl font-bold italic mb-6">NMS 원스톱 공정</h2>
+                        <p class="text-slate-500 leading-relaxed">하청 없는 정밀 제조 공정은 엔엠에스만의 자부심입니다. 현장을 가장 잘 아는 팀이 직접 설계하고 제작합니다.</p>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="flex gap-6 items-start p-6 rounded-2xl bg-slate-50 border border-slate-100">
+                            <span class="text-3xl">🚁</span>
+                            <div>
+                                <h4 class="font-bold text-lg">항공 실사 (Drone)</h4>
+                                <p class="text-sm text-slate-500 mt-1">드론 4종 자격 전문가의 안전한 비행 및 4K 고화질 데이터 수집</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6 items-start p-6 rounded-2xl bg-slate-50 border border-slate-100">
+                            <span class="text-3xl">🎨</span>
+                            <div>
+                                <h4 class="font-bold text-lg">디자인 (Architecture)</h4>
+                                <p class="text-sm text-slate-500 mt-1">20년 경력 마스터의 시각적 위계 분석 및 안내도 최적화 설계</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6 items-start p-6 rounded-2xl bg-slate-50 border border-slate-100">
+                            <span class="text-3xl">⚙️</span>
+                            <div>
+                                <h4 class="font-bold text-lg">자체 제조 (Manufacture)</h4>
+                                <p class="text-sm text-slate-500 mt-1">음성군 본사 공장 CNC 정밀 가공 및 특수 도장, 시공</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-8 rounded-3xl">
+                    <div class="chart-container">
+                        <canvas id="satisfactionChart"></canvas>
+                    </div>
+                    <p class="text-center text-xs text-slate-400 mt-6 font-bold uppercase tracking-widest">Customer Satisfaction & Project Growth</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="py-24 px-6 bg-slate-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black italic mb-4">Service Packages</h2>
+                <p class="text-slate-500">프로젝트의 목적과 예산에 맞춘 5가지 통합 솔루션</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-12" id="packageGrid">
+                <!-- JS handles dynamic card creation -->
+            </div>
+
+            <div id="detailBox" class="bg-white p-10 rounded-3xl shadow-xl border border-blue-100 opacity-0 transition-opacity duration-500 hidden">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                    <div class="flex-grow">
+                        <div id="detailBadge" class="inline-block bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-[10px] font-black mb-4 uppercase">PACKAGE TYPE</div>
+                        <h3 id="detailTitle" class="text-3xl font-black mb-4">패키지 제목</h3>
+                        <p id="detailText" class="text-slate-500 leading-relaxed max-w-2xl font-light">패키지 상세 설명이 여기에 표시됩니다.</p>
+                    </div>
+                    <div class="text-center md:text-right shrink-0">
+                        <p class="text-slate-400 text-sm font-bold mb-1 italic">Estimate Cost (₩)</p>
+                        <p id="detailPrice" class="text-4xl font-black text-blue-600">₩0,000,000 ~</p>
+                        <a href="https://talk.naver.com/profile/wam1ees/form/2" target="_blank" class="inline-block mt-6 bg-slate-900 text-white px-10 py-4 rounded-2xl font-bold hover:bg-slate-800 transition">상담 및 예약</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Specs -->
+    <section id="tech" class="py-24 px-6 bg-white">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">DJI Mini 3 Pro Tech</h2>
+                <p class="text-slate-500">안내판 출력을 위한 최상의 4K 데이터를 확보합니다.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center p-6 border border-slate-100 rounded-3xl">
+                    <div class="text-2xl mb-2 font-black text-blue-600 italic">4K HDR</div>
+                    <p class="text-xs text-slate-400 font-bold uppercase">Video Quality</p>
+                </div>
+                <div class="text-center p-6 border border-slate-100 rounded-3xl">
+                    <div class="text-2xl mb-2 font-black text-blue-600 italic">90° Rot</div>
+                    <p class="text-xs text-slate-400 font-bold uppercase">True Vertical</p>
+                </div>
+                <div class="text-center p-6 border border-slate-100 rounded-3xl">
+                    <div class="text-2xl mb-2 font-black text-blue-600 italic">Low Noise</div>
+                    <p class="text-xs text-slate-400 font-bold uppercase">Civilian Friendly</p>
+                </div>
+                <div class="text-center p-6 border border-slate-100 rounded-3xl">
+                    <div class="text-2xl mb-2 font-black text-blue-600 italic">Light</div>
+                    <p class="text-xs text-slate-400 font-bold uppercase">Quick Deploy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 py-20 px-6 text-slate-500">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-12 border-b border-slate-800 pb-16 mb-16">
+            <div class="space-y-8">
+                <img src="https://postfiles.pstatic.net/MjAyNjAyMDZfNTYg/MDAxNzcwMzM3NzAyMjc0.GfVbzp3OetdCrhM3y68qS3NVCvZZxHnAixEIJ4y3YAwg.M5_vDMp-7bsLZcAJsuI7bwBn2DD-lKUVy0ygxMu1TLcg.PNG/logo_7.png?type=w966" 
+                     alt="NMS Logo" class="h-10 brightness-0 invert opacity-40" referrerpolicy="no-referrer">
+                <p class="text-slate-300 font-bold italic">당신의 공간이 정보를 넘어 예술이 되는 순간</p>
+                <div class="space-y-1 text-sm">
+                    <p>충북 음성군 맹동면 대동로389번길 35</p>
+                    <p>T. 1577-3007 (디자인팀) | www.namusam.net</p>
+                </div>
+            </div>
+            <div class="flex flex-col md:items-end justify-center gap-6">
+                <a href="https://talk.naver.com/profile/wam1ees/form/2" target="_blank" class="flex items-center gap-2 group">
+                    <span class="font-bold text-white uppercase text-xs tracking-widest">Naver Talk</span>
+                    <span class="bg-green-500 w-10 h-10 rounded-full flex items-center justify-center text-white group-hover:scale-110 transition">💬</span>
+                </a>
+                <a href="https://www.youtube.com/@엔엠에스_나무샘" target="_blank" class="flex items-center gap-2 group">
+                    <span class="font-bold text-white uppercase text-xs tracking-widest">Youtube</span>
+                    <span class="bg-red-600 w-10 h-10 rounded-full flex items-center justify-center text-white group-hover:scale-110 transition font-black">▶</span>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-[10px] font-black uppercase tracking-[0.4em] opacity-30 italic">© 2026 NMS Integrated Solution. Permanent Professional Web.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data & Logic
+        const packages = [
+            { id: 1, title: 'ECO SIMPLE', type: 'Basic', price: '1,500,000', detail: '항공 사진 5컷 및 위치도 기반의 합리적인 약도 디자인. 소규모 공원 및 개인 사업장 안내판 제작에 최적화된 엔트리 패키지입니다.' },
+            { id: 2, title: 'ART STANDARD', type: 'Popular', price: '3,500,000', detail: '입체 항공 실사 데이터와 3D 일러스트 기법을 적용한 조감도 제작. 등산로, 자연 휴양림 등 자연 경관과 지형을 아름답게 표현해야 하는 공간에 추천합니다.' },
+            { id: 3, title: 'SMART HYBRID', type: 'Professional', price: '5,500,000', detail: '영상 클립과 QR 코드 연동 시스템이 결합된 하이브리드 솔루션. 실제 현장 영상과 인터랙티브 맵 데이터를 모바일로도 동시에 확인할 수 있는 첨단 시스템입니다.' },
+            { id: 4, title: 'CINEMATIC PRO', type: 'Premium', price: '8,500,000', detail: '4K 시네마틱 홍보 영상과 초고정밀 조감도 제작. 산업 단지, 본사 사옥 안내 등 기업 홍보와 안내가 동시에 필요한 하이엔드 프로젝트에 적합합니다.' },
+            { id: 5, title: 'GRAND MASTER', type: 'Enterprise', price: '별도 협의', detail: '지자체 대규모 관광지 조성 사업 및 신도시 안내 시스템 구축. 마스터플랜 전체 조감도와 대형 키오스크, 조형물 제작을 포함하는 최상위 마스터 패키지입니다.' }
+        ];
+
+        // Package Rendering
+        const grid = document.getElementById('packageGrid');
+        grid.innerHTML = packages.map((pkg, i) => `
+            <div class="pkg-card bg-white p-6 rounded-3xl" onclick="showDetail(${i})">
+                <p class="text-[10px] font-black text-slate-400 mb-2 uppercase tracking-widest">${pkg.type}</p>
+                <h3 class="text-xl font-bold mb-6 italic leading-none">${pkg.title}</h3>
+                <div class="pt-4 border-t border-slate-100 flex justify-between items-center">
+                    <span class="text-xs font-bold text-blue-600">₩${pkg.price}${pkg.id < 5 ? '~' : ''}</span>
+                    <span class="text-slate-200 text-lg">→</span>
+                </div>
+            </div>
+        `).join('');
+
+        function showDetail(index) {
+            const pkg = packages[index];
+            const box = document.getElementById('detailBox');
+            const cards = document.querySelectorAll('.pkg-card');
+
+            cards.forEach((c, i) => i === index ? c.classList.add('active') : c.classList.remove('active'));
+
+            document.getElementById('detailBadge').innerText = pkg.type;
+            document.getElementById('detailTitle').innerText = pkg.title;
+            document.getElementById('detailText').innerText = pkg.detail;
+            document.getElementById('detailPrice').innerText = `₩${pkg.price}${pkg.id < 5 ? '~' : ''}`;
+
+            box.classList.remove('hidden');
+            setTimeout(() => box.classList.remove('opacity-0'), 50);
+            
+            if (window.innerWidth < 768) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Charts
+        window.onload = function() {
+            const ctx = document.getElementById('satisfactionChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['만족도', '재구매율', '정밀도', '납기준수'],
+                    datasets: [{
+                        label: 'NMS Performance (%)',
+                        data: [98, 92, 99, 100],
+                        backgroundColor: ['#1e3a8a', '#3b82f6', '#93c5fd', '#bfdbfe'],
+                        borderRadius: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, max: 100 } }
+                }
+            });
+            // First item default select
+            showDetail(2);
+        };
+    </script>
+</body>
+</html>
